@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenLeaf Paper Co. | Smart Recycled Paper Platform — Ahmedabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{
+  --g1:#0a1f12;--g2:#143d20;--g3:#1e6b33;--g4:#27a048;--g5:#4dc76a;--g6:#86efac;
+  --amber:#f59e0b;--amber2:#fbbf24;--red:#ef4444;
+  --cream:#f8f5ef;--sand:#ede7d4;--white:#fff;
+  --ink:#111;--muted:#6b7280;--border:#d1c9b8;
+  --surface:#fff;--glass:rgba(255,255,255,0.85);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--g4);border-radius:3px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;background:rgba(10,31,18,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(77,199,106,0.15)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--g4),var(--g5));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.brand-text{font-family:'Syne',sans-serif;color:#fff;font-size:1.2rem;font-weight:800;letter-spacing:-0.5px}
+.brand-text span{color:var(--amber2)}
+.nav-c{display:flex;align-items:center;gap:24px}
+.nav-c a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.83rem;font-weight:500;transition:color 0.2s}
+.nav-c a:hover{color:var(--g6)}
+.nav-btn{background:var(--g4);color:#fff;border:none;padding:9px 20px;border-radius:7px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s}
+.nav-btn:hover{background:var(--g5);transform:translateY(-1px)}
+.nav-im-badge{background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);color:var(--amber2);padding:4px 10px;border-radius:5px;font-size:0.72rem;font-weight:700;cursor:pointer;transition:all 0.2s}
+.nav-im-badge:hover{background:rgba(245,158,11,0.25)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:var(--g1);position:relative;overflow:hidden;display:flex;align-items:center;padding:100px 56px 80px}
+.hero-mesh{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 70% 40%,rgba(39,160,72,0.22) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 15% 70%,rgba(20,61,32,0.5) 0%,transparent 60%)}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(134,239,172,0.07) 1px,transparent 1px);background-size:28px 28px}
+.hero-ring{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;border:1px solid rgba(77,199,106,0.08);box-shadow:0 0 0 80px rgba(77,199,106,0.03),0 0 0 160px rgba(77,199,106,0.02)}
+.hero-c{position:relative;z-index:2;max-width:760px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(134,239,172,0.25);background:rgba(134,239,172,0.06);color:var(--g6);padding:5px 14px;border-radius:100px;font-size:0.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--g5);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,6.5vw,6rem);color:#fff;line-height:1.02;font-weight:800;margin-bottom:20px;letter-spacing:-1px}
+.hero h1 .g{color:var(--g5)}
+.hero h1 .a{color:var(--amber2)}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,0.6);line-height:1.75;max-width:520px;margin-bottom:40px;font-weight:300}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+.btn-p{background:var(--g4);color:#fff;border:none;padding:14px 30px;border-radius:9px;font-size:0.92rem;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.25s;text-decoration:none;display:inline-block}
+.btn-p:hover{background:var(--g5);transform:translateY(-2px);box-shadow:0 8px 24px rgba(39,160,72,0.35)}
+.btn-o{background:transparent;color:rgba(255,255,255,0.8);border:1.5px solid rgba(255,255,255,0.2);padding:13px 28px;border-radius:9px;font-size:0.92rem;font-weight:500;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.25s;text-decoration:none;display:inline-block}
+.btn-o:hover{border-color:var(--g5);color:var(--g6)}
+.hero-badges{display:flex;gap:20px;flex-wrap:wrap}
+.hb{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,0.5);font-size:0.78rem;font-weight:500}
+.hb-dot{width:5px;height:5px;background:var(--g5);border-radius:50%}
+
+/* ── TICKER ── */
+.ticker-wrap{background:var(--amber);overflow:hidden;padding:9px 0;white-space:nowrap}
+.ticker{display:inline-flex;animation:tick 28s linear infinite}
+.tick-item{display:inline-flex;align-items:center;gap:6px;font-size:0.73rem;font-weight:700;color:var(--g1);padding:0 28px;letter-spacing:0.5px;text-transform:uppercase}
+.tick-item::after{content:'◆';font-size:0.5rem;margin-left:28px;opacity:0.4}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{padding:88px 56px}
+.s-eyebrow{font-size:0.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--g4);margin-bottom:10px}
+.s-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--g1);font-weight:800;line-height:1.15;letter-spacing:-0.5px}
+.s-line{width:40px;height:3px;background:linear-gradient(90deg,var(--g4),var(--g5));border-radius:2px;margin:14px 0}
+.s-sub{font-size:0.92rem;color:var(--muted);line-height:1.75;max-width:540px}
+
+/* ── INDIAMART BADGE ── */
+.im-section{background:linear-gradient(135deg,#0a1f12,#143d20);padding:40px 56px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.im-left h3{font-family:'Syne',sans-serif;color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:6px}
+.im-left p{color:rgba(255,255,255,0.6);font-size:0.85rem;max-width:500px;line-height:1.6}
+.im-badges{display:flex;gap:12px;flex-wrap:wrap}
+.im-badge{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 16px;font-size:0.8rem;color:rgba(255,255,255,0.8);font-weight:500}
+.im-badge .ico{font-size:1.1rem}
+.im-connect-btn{background:var(--amber);color:var(--g1);border:none;padding:12px 24px;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;white-space:nowrap;transition:all 0.2s}
+.im-connect-btn:hover{background:var(--amber2);transform:translateY(-1px)}
+
+/* ── PRODUCTS ── */
+#products{background:var(--cream)}
+.prod-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:40px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.fbtn{background:#fff;border:1.5px solid var(--border);color:var(--muted);padding:7px 16px;border-radius:100px;font-size:0.77rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Outfit',sans-serif}
+.fbtn.on,.fbtn:hover{background:var(--g1);border-color:var(--g1);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+
+/* product card */
+.pc{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border);transition:all 0.3s}
+.pc:hover{border-color:var(--g4);box-shadow:0 10px 36px rgba(10,31,18,0.1);transform:translateY(-4px)}
+.pc-img{height:148px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pc-emoji{font-size:3.6rem;position:relative;z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.12))}
+.pc-flag{position:absolute;top:10px;left:10px;font-size:0.65rem;font-weight:700;padding:3px 9px;border-radius:100px;letter-spacing:0.3px}
+.pc-supplier{position:absolute;bottom:10px;right:10px;background:rgba(245,158,11,0.9);color:#fff;font-size:0.62rem;font-weight:700;padding:3px 8px;border-radius:100px}
+.pc-body{padding:18px}
+.pc-cat{font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g4);margin-bottom:5px}
+.pc-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--g1);margin-bottom:5px;line-height:1.2}
+.pc-desc{font-size:0.8rem;color:var(--muted);line-height:1.55;margin-bottom:12px}
+.pc-specs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.ps{background:var(--sand);color:#4a4030;font-size:0.68rem;padding:3px 8px;border-radius:100px;font-weight:500}
+.pc-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pc-price{font-family:'Space Mono',monospace;font-size:0.95rem;color:var(--g3);font-weight:700}
+.pc-moq{font-size:0.7rem;color:var(--muted);background:var(--sand);padding:2px 7px;border-radius:4px}
+.pc-uses{font-size:0.73rem;color:var(--muted);margin-bottom:14px}
+.pc-uses b{color:var(--g3)}
+.pc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc-btn-inq{background:var(--g1);color:#fff;border:none;padding:10px;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:background 0.2s;font-family:'Outfit',sans-serif}
+.pc-btn-inq:hover{background:var(--g3)}
+.pc-btn-ord{background:var(--g4);color:#fff;border:none;padding:10px;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:background 0.2s;font-family:'Outfit',sans-serif}
+.pc-btn-ord:hover{background:var(--g5)}
+
+/* ── SUPPLY CHAIN VISUAL ── */
+#supplychain{background:var(--g1)}
+#supplychain .s-title{color:var(--g6)}
+#supplychain .s-sub{color:rgba(255,255,255,0.55)}
+#supplychain .s-eyebrow{color:var(--amber2)}
+.sc-flow{display:flex;align-items:center;gap:0;margin-top:48px;overflow-x:auto;padding-bottom:16px}
+.sc-node{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px 20px;text-align:center;min-width:150px;transition:all 0.3s}
+.sc-node:hover{background:rgba(255,255,255,0.1);border-color:var(--g5)}
+.sc-icon{font-size:2.2rem;margin-bottom:12px}
+.sc-node h4{font-family:'Syne',sans-serif;font-size:0.85rem;color:#fff;font-weight:700;margin-bottom:4px}
+.sc-node p{font-size:0.72rem;color:rgba(255,255,255,0.5);line-height:1.5}
+.sc-arrow{color:var(--g5);font-size:1.5rem;padding:0 8px;flex-shrink:0;opacity:0.7}
+.sc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.sc-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px;text-align:center}
+.sc-stat .num{font-family:'Space Mono',monospace;font-size:1.8rem;color:var(--g5);font-weight:700}
+.sc-stat .lbl{font-size:0.72rem;color:rgba(255,255,255,0.5);margin-top:4px}
+
+/* ── PAYMENT ── */
+#payment{background:#fff}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:48px}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pay-card{background:var(--cream);border:1.5px solid var(--border);border-radius:14px;padding:18px;transition:all 0.2s;cursor:default}
+.pay-card:hover{border-color:var(--g4);box-shadow:0 4px 16px rgba(39,160,72,0.1)}
+.pay-icon{font-size:1.8rem;margin-bottom:10px}
+.pay-card h4{font-size:0.85rem;font-weight:700;color:var(--g1);margin-bottom:4px}
+.pay-card p{font-size:0.75rem;color:var(--muted);line-height:1.5}
+.pay-timeline h3{font-family:'Syne',sans-serif;font-size:1.1rem;color:var(--g1);font-weight:700;margin-bottom:20px}
+.pt-step{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+.pt-circle{width:32px;height:32px;background:var(--g4);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.72rem;font-weight:700;flex-shrink:0;font-family:'Space Mono',monospace}
+.pt-body h5{font-size:0.85rem;font-weight:700;color:var(--g1);margin-bottom:3px}
+.pt-body p{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* ── AI ASSISTANT ── */
+#ai-assistant{background:linear-gradient(135deg,#0a1f12,#0d2718);padding:80px 56px}
+.ai-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.ai-info .s-title{color:var(--g6)}
+.ai-info .s-sub{color:rgba(255,255,255,0.6);margin-top:12px}
+.ai-features{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.ai-feat{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px}
+.ai-feat-ico{font-size:1.3rem}
+.ai-feat-text h5{font-size:0.82rem;font-weight:600;color:#fff}
+.ai-feat-text p{font-size:0.73rem;color:rgba(255,255,255,0.5);margin-top:2px}
+.chat-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:20px;overflow:hidden}
+.chat-head{background:rgba(39,160,72,0.15);border-bottom:1px solid rgba(255,255,255,0.08);padding:16px 20px;display:flex;align-items:center;gap:10px}
+.chat-avatar{width:32px;height:32px;background:linear-gradient(135deg,var(--g4),var(--g5));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem}
+.chat-name{font-size:0.85rem;font-weight:700;color:#fff}
+.chat-status{font-size:0.68rem;color:var(--g5)}
+.chat-msgs{height:280px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:0.8rem;line-height:1.55}
+.msg.bot{background:rgba(39,160,72,0.15);color:rgba(255,255,255,0.85);border-radius:4px 12px 12px 12px;align-self:flex-start}
+.msg.user{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-radius:12px 4px 12px 12px;align-self:flex-end}
+.msg.typing{background:rgba(39,160,72,0.1);align-self:flex-start;padding:12px 16px}
+.typing-dots span{display:inline-block;width:6px;height:6px;background:var(--g5);border-radius:50%;margin:0 2px;animation:td 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:0.2s}.typing-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-input-row{display:flex;gap:8px;padding:12px 16px;border-top:1px solid rgba(255,255,255,0.08)}
+.chat-input{flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:#fff;padding:10px 14px;border-radius:8px;font-size:0.82rem;font-family:'Outfit',sans-serif}
+.chat-input:focus{outline:none;border-color:var(--g4)}
+.chat-input::placeholder{color:rgba(255,255,255,0.3)}
+.chat-send{background:var(--g4);border:none;color:#fff;width:38px;height:38px;border-radius:8px;cursor:pointer;font-size:1rem;transition:background 0.2s}
+.chat-send:hover{background:var(--g5)}
+.quick-replies{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+.qr{background:rgba(39,160,72,0.12);border:1px solid rgba(39,160,72,0.25);color:var(--g5);padding:5px 12px;border-radius:100px;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Outfit',sans-serif}
+.qr:hover{background:rgba(39,160,72,0.25)}
+
+/* ── SALES & SERVICE ── */
+#service{background:var(--sand)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.svc-card{background:#fff;border-radius:16px;padding:24px;border:1px solid var(--border);transition:all 0.3s}
+.svc-card:hover{border-color:var(--g4);transform:translateY(-4px);box-shadow:0 8px 28px rgba(10,31,18,0.1)}
+.svc-ico{font-size:2.2rem;margin-bottom:14px}
+.svc-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--g1);margin-bottom:8px}
+.svc-card p{font-size:0.8rem;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.svc-tag{display:inline-block;background:rgba(39,160,72,0.1);color:var(--g3);font-size:0.68rem;font-weight:700;padding:3px 9px;border-radius:100px;margin-right:5px;margin-bottom:5px}
+
+/* ── MODALS ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(5,15,8,0.75);z-index:1000;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(8px)}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:22px;max-width:640px;width:100%;max-height:93vh;overflow-y:auto;box-shadow:0 40px 100px rgba(0,0,0,0.4);animation:mIn 0.35s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes mIn{from{opacity:0;transform:scale(0.88) translateY(28px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mhd{background:linear-gradient(135deg,var(--g1),var(--g2));padding:26px 30px;border-radius:22px 22px 0 0;position:relative}
+.mhd h2{font-family:'Syne',sans-serif;color:#fff;font-size:1.35rem;font-weight:800;margin-bottom:4px}
+.mhd p{color:rgba(255,255,255,0.6);font-size:0.82rem}
+.mclose{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.12);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.mclose:hover{background:rgba(255,255,255,0.25)}
+.mbody{padding:26px 30px}
+.mprod-strip{background:var(--cream);border-radius:10px;padding:12px 14px;margin-bottom:20px;display:flex;align-items:center;gap:10px;border:1px solid var(--border)}
+.mprod-emo{font-size:1.8rem}
+.mprod-txt h4{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--g1)}
+.mprod-txt span{font-size:0.75rem;color:var(--muted)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:0.72rem;font-weight:700;color:var(--g1);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 12px;border:1.5px solid #e2ddd4;border-radius:8px;font-size:0.85rem;font-family:'Outfit',sans-serif;color:var(--ink);background:#fcfaf6;transition:all 0.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--g4);background:#fff;box-shadow:0 0 0 3px rgba(39,160,72,0.1)}
+.fg textarea{min-height:75px;resize:vertical}
+.req{color:var(--g4)}
+.msubmit{width:100%;background:linear-gradient(135deg,var(--g3),var(--g4));color:#fff;border:none;padding:13px;border-radius:11px;font-size:0.92rem;font-weight:700;cursor:pointer;transition:all 0.25s;font-family:'Outfit',sans-serif;margin-top:6px;letter-spacing:0.2px}
+.msubmit:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 6px 20px rgba(39,160,72,0.3)}
+.success-screen{display:none;padding:36px 30px;text-align:center}
+.ss-ico{font-size:3.2rem;margin-bottom:14px}
+.ss-ref{font-family:'Space Mono',monospace;background:var(--cream);padding:6px 14px;border-radius:6px;font-size:0.75rem;color:var(--g3);display:inline-block;margin-top:12px}
+
+/* ORDER MODAL EXTRA */
+.order-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:20px}
+.otab{flex:1;padding:10px;text-align:center;font-size:0.8rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s}
+.otab.active{color:var(--g3);border-bottom-color:var(--g4)}
+.order-step{display:none}
+.order-step.active{display:block}
+.supplier-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.sup-card{background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all 0.2s}
+.sup-card.selected,.sup-card:hover{border-color:var(--g4);background:rgba(39,160,72,0.04)}
+.sup-info h4{font-size:0.85rem;font-weight:700;color:var(--g1)}
+.sup-info p{font-size:0.73rem;color:var(--muted);margin-top:2px}
+.sup-price{font-family:'Space Mono',monospace;font-size:1rem;color:var(--g3);font-weight:700}
+.sup-badge{font-size:0.65rem;font-weight:700;padding:2px 7px;border-radius:100px}
+.sup-best{background:rgba(39,160,72,0.12);color:var(--g3)}
+.price-breakdown{background:var(--cream);border-radius:12px;padding:16px;margin-bottom:16px}
+.pb-row{display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:8px}
+.pb-row.total{font-weight:700;color:var(--g1);font-size:0.9rem;border-top:1px dashed var(--border);padding-top:10px;margin-top:6px}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.pay-opt{border:1.5px solid var(--border);border-radius:9px;padding:10px;text-align:center;cursor:pointer;transition:all 0.2s}
+.pay-opt.selected,.pay-opt:hover{border-color:var(--g4);background:rgba(39,160,72,0.04)}
+.pay-opt-ico{font-size:1.4rem;margin-bottom:4px}
+.pay-opt-lbl{font-size:0.72rem;font-weight:600;color:var(--g1)}
+.pay-now-btn{width:100%;background:linear-gradient(135deg,var(--g3),var(--g4));color:#fff;border:none;padding:13px;border-radius:11px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:8px}
+.pay-now-btn:hover{opacity:0.9;box-shadow:0 6px 20px rgba(39,160,72,0.3)}
+
+/* ── TRACK ORDER ── */
+#track-section{background:var(--cream);padding:80px 56px}
+.track-box{max-width:600px;margin:0 auto;background:#fff;border-radius:20px;padding:32px;border:1px solid var(--border)}
+.track-input-row{display:flex;gap:10px;margin-bottom:24px}
+.track-input{flex:1;padding:12px 16px;border:1.5px solid var(--border);border-radius:9px;font-size:0.9rem;font-family:'Outfit',sans-serif;color:var(--ink)}
+.track-input:focus{outline:none;border-color:var(--g4)}
+.track-btn{background:var(--g4);color:#fff;border:none;padding:12px 22px;border-radius:9px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:background 0.2s}
+.track-btn:hover{background:var(--g3)}
+.track-result{display:none}
+.track-steps{display:flex;flex-direction:column;gap:0}
+.ts{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:20px}
+.ts:last-child{padding-bottom:0}
+.ts:not(:last-child)::before{content:'';position:absolute;left:16px;top:32px;bottom:0;width:2px;background:var(--border)}
+.ts.done::before{background:var(--g4)}
+.ts-circle{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;position:relative;z-index:1}
+.ts.done .ts-circle{background:var(--g4);border-color:var(--g4);color:#fff}
+.ts.active .ts-circle{background:var(--amber);border-color:var(--amber);color:#fff;animation:pulse2 2s infinite}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0.3)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
+.ts-body h5{font-size:0.85rem;font-weight:700;color:var(--g1)}
+.ts-body p{font-size:0.75rem;color:var(--muted);margin-top:2px}
+
+/* ── FOOTER ── */
+footer{background:var(--g1);padding:56px 56px 28px;color:rgba(255,255,255,0.6)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{font-family:'Syne',sans-serif;font-size:1.3rem;color:var(--g5);font-weight:800;margin-bottom:10px}
+.footer-brand span{color:var(--amber2)}
+.fd{font-size:0.8rem;line-height:1.7;margin-bottom:16px}
+.fc p{font-size:0.78rem;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.fh{font-size:0.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.85);margin-bottom:14px}
+.fl{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fl a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.8rem;transition:color 0.2s}
+.fl a:hover{color:var(--g5)}
+.fb{border-top:1px solid rgba(255,255,255,0.08);padding-top:22px;display:flex;justify-content:space-between;font-size:0.72rem;flex-wrap:wrap;gap:10px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--g1);color:#fff;padding:12px 20px;border-radius:10px;font-size:0.82rem;font-weight:600;z-index:9999;transform:translateY(60px);opacity:0;transition:all 0.35s;border-left:3px solid var(--g5);box-shadow:0 8px 24px rgba(0,0,0,0.3);max-width:300px}
+.toast.on{transform:translateY(0);opacity:1}
+/* WA */
+.wa{position:fixed;bottom:24px;left:24px;z-index:999;background:#25d366;color:#fff;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.4);transition:transform 0.2s}
+.wa:hover{transform:scale(1.1)}
+
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-c{display:none}
+  section,#ai-assistant,#track-section,footer{padding:60px 20px}
+  .hero{padding:100px 20px 60px}
+  .hero-ring{display:none}
+  .pay-grid,.ai-wrap,.about-wrap{grid-template-columns:1fr}
+  .sc-stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .frow,.pay-opts,.service-grid{grid-template-columns:1fr}
+  .im-section{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand"><div class="brand-mark">♻</div><div class="brand-text">GreenLeaf<span>.</span></div></a>
+  <div class="nav-c">
+    <a href="#products">Products</a>
+    <a href="#supplychain">Supply Chain</a>
+    <a href="#payment">Payments</a>
+    <a href="#service">Services</a>
+    <a href="#track-section">Track Order</a>
+    <button class="nav-btn" onclick="openInquiry(null)">Get Quote</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-mesh"></div><div class="hero-dots"></div><div class="hero-ring"></div>
+  <div class="hero-c">
+    <div class="hero-tag">♻ AI-Powered · 100% Recycled · Gujarat Made</div>
+    <h1>Gujarat's Full-Stack<br><span class="g">Recycled Paper</span><br><span class="a">Ecosystem</span></h1>
+    <p class="hero-sub">From raw material sourcing to delivery — inquire, order, pay, and track your recycled paper products. AI manages supply chain, pricing, and fulfillment automatically.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-p">Browse & Order Products →</a>
+      <a href="#supplychain" class="btn-o">See How It Works</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hb"><div class="hb-dot"></div>Verified Gujarat Manufacturer</div>
+      <div class="hb"><div class="hb-dot"></div>Razorpay UPI / NEFT Payments</div>
+      <div class="hb"><div class="hb-dot"></div>AI-Powered Order Management</div>
+      <div class="hb"><div class="hb-dot"></div>Real-Time Order Tracking</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap"><div class="ticker" id="ticker">
+  <span class="tick-item">Kraft Paper ₹32–42/kg</span><span class="tick-item">Fluting Medium ₹26–34/kg</span><span class="tick-item">Duplex Board ₹28–42/kg</span><span class="tick-item">Newsprint ₹22–30/kg</span><span class="tick-item">Tissue Jumbo Roll ₹55–75/kg</span><span class="tick-item">Test Liner ₹28–38/kg</span><span class="tick-item">Writing Paper ₹38–52/kg</span><span class="tick-item">MG Kraft ₹38–48/kg</span><span class="tick-item">Grey Board ₹24–32/kg</span><span class="tick-item">Core Board ₹28–40/kg</span>
+  <span class="tick-item">Kraft Paper ₹32–42/kg</span><span class="tick-item">Fluting Medium ₹26–34/kg</span><span class="tick-item">Duplex Board ₹28–42/kg</span><span class="tick-item">Newsprint ₹22–30/kg</span><span class="tick-item">Tissue Jumbo Roll ₹55–75/kg</span><span class="tick-item">Test Liner ₹28–38/kg</span><span class="tick-item">Writing Paper ₹38–52/kg</span><span class="tick-item">MG Kraft ₹38–48/kg</span><span class="tick-item">Grey Board ₹24–32/kg</span><span class="tick-item">Core Board ₹28–40/kg</span>
+</div></div>
+
+<!-- supplier sourcing handled internally -->
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="prod-top">
+    <div>
+      <div class="s-eyebrow">Our Catalogue</div>
+      <div class="s-title">Premium Recycled Paper Products</div>
+      <div class="s-line"></div>
+      <p class="s-sub">Market-competitive prices. Inquire or order directly — we handle everything end to end.</p>
+    </div>
+    <div class="filters">
+      <button class="fbtn on" onclick="filterP('All',this)">All</button>
+      <button class="fbtn" onclick="filterP('Packaging',this)">Packaging</button>
+      <button class="fbtn" onclick="filterP('Board',this)">Boards</button>
+      <button class="fbtn" onclick="filterP('Printing',this)">Printing</button>
+      <button class="fbtn" onclick="filterP('Hygiene',this)">Hygiene</button>
+      <button class="fbtn" onclick="filterP('Specialty',this)">Specialty</button>
+    </div>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<!-- SUPPLY CHAIN -->
+<section id="supplychain">
+  <div class="s-eyebrow">How It Works</div>
+  <div class="s-title" style="color:var(--g6)">AI-Managed Eco Supply Chain</div>
+  <div class="s-line" style="background:linear-gradient(90deg,var(--amber2),var(--amber))"></div>
+  <p class="s-sub" style="color:rgba(255,255,255,0.55)">Every order triggers an automated chain — from sourcing to your doorstep. Zero manual coordination required on your end.</p>
+  <div class="sc-flow">
+    <div class="sc-node"><div class="sc-icon">👤</div><h4>Customer Order</h4><p>Place order on website with specs & quantity</p></div>
+    <div class="sc-arrow">→</div>
+    <div class="sc-node"><div class="sc-icon">🤖</div><h4>AI Engine</h4><p>Automatically finds best-price source at minimum cost</p></div>
+    <div class="sc-arrow">→</div>
+    <div class="sc-node"><div class="sc-icon">✅</div><h4>Order Confirmed</h4><p>Material quality verified and production scheduled</p></div>
+    <div class="sc-arrow">→</div>
+    <div class="sc-node"><div class="sc-icon">💳</div><h4>Secure Payment</h4><p>Razorpay escrow holds payment, releases on delivery</p></div>
+    <div class="sc-arrow">→</div>
+    <div class="sc-node"><div class="sc-icon">🚚</div><h4>Supply Coordinator</h4><p>Dedicated coordinator manages logistics & tracking</p></div>
+    <div class="sc-arrow">→</div>
+    <div class="sc-node"><div class="sc-icon">📦</div><h4>Delivery + Invoice</h4><p>GST invoice, delivery confirmation, payment release</p></div>
+  </div>
+  <div class="sc-stats">
+    <div class="sc-stat"><div class="num">3–5</div><div class="lbl">Days Delivery (Gujarat)</div></div>
+    <div class="sc-stat"><div class="num">2hr</div><div class="lbl">Order Confirmation</div></div>
+    <div class="sc-stat"><div class="num">100%</div><div class="lbl">GST Compliant</div></div>
+    <div class="sc-stat"><div class="num">24/7</div><div class="lbl">AI Order Management</div></div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div style="text-align:center;max-width:560px;margin:0 auto 0">
+    <div class="s-eyebrow">Payments & Finance</div>
+    <div class="s-title">Secure, Transparent, GST-Ready</div>
+    <div class="s-line" style="margin:14px auto"></div>
+    <p class="s-sub" style="margin:0 auto">Pay via UPI, NEFT, Bank Transfer or Credit/Debit card. Escrow-backed for buyer protection.</p>
+  </div>
+  <div class="pay-grid">
+    <div class="pay-methods">
+      <div class="pay-card"><div class="pay-icon">📱</div><h4>UPI Payment</h4><p>PhonePe, GPay, Paytm — instant settlement, zero extra charges</p></div>
+      <div class="pay-card"><div class="pay-icon">🏦</div><h4>NEFT / RTGS</h4><p>Bank transfer for large orders (5 MT+). Direct account settlement</p></div>
+      <div class="pay-card"><div class="pay-icon">💳</div><h4>Cards (Online)</h4><p>Visa, Mastercard, RuPay — secure 3D auth via Razorpay</p></div>
+      <div class="pay-card"><div class="pay-icon">🔐</div><h4>Escrow Hold</h4><p>Payment held safely, released only after delivery confirmation</p></div>
+      <div class="pay-card"><div class="pay-icon">📄</div><h4>Credit Terms</h4><p>Net-30 credit for verified repeat buyers. Apply via dashboard</p></div>
+      <div class="pay-card"><div class="pay-icon">📑</div><h4>GST Invoice</h4><p>Auto-generated GST invoice for every order within 24 hours</p></div>
+    </div>
+    <div class="pay-timeline">
+      <h3>💰 Payment & Settlement Flow</h3>
+      <div class="pt-step"><div class="pt-circle">01</div><div class="pt-body"><h5>Customer Pays Online</h5><p>UPI / NEFT / Card — Razorpay collects payment securely</p></div></div>
+      <div class="pt-step"><div class="pt-circle">02</div><div class="pt-body"><h5>Escrow Holds Funds</h5><p>Money sits in Razorpay escrow until order is fulfilled</p></div></div>
+      <div class="pt-step"><div class="pt-circle">03</div><div class="pt-body"><h5>Order Processed</h5><p>Our team confirms your order specs and initiates fulfillment</p></div></div>
+      <div class="pt-step"><div class="pt-circle">04</div><div class="pt-body"><h5>Material Dispatched</h5><p>Order prepared and dispatched from our facility</p></div></div>
+      <div class="pt-step"><div class="pt-circle">05</div><div class="pt-body"><h5>Delivery Confirmed</h5><p>Customer confirms receipt or auto-confirmed after 48 hrs</p></div></div>
+      <div class="pt-step"><div class="pt-circle">06</div><div class="pt-body"><h5>GST Invoice Issued</h5><p>Final GST invoice generated and sent to your email & WhatsApp</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<div id="ai-assistant">
+  <div class="ai-wrap">
+    <div class="ai-info">
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber2);margin-bottom:10px">AI Sales Assistant</div>
+      <div class="s-title" style="color:var(--g6);font-size:2.4rem">Meet GreenBot —<br>Your 24/7 Paper Expert</div>
+      <p class="s-sub" style="color:rgba(255,255,255,0.6);margin-top:12px">Ask about products, prices, GSM grades, MOQ, delivery timelines, or place an order directly in chat. GreenBot handles it all.</p>
+      <div class="ai-features">
+        <div class="ai-feat"><div class="ai-feat-ico">💬</div><div class="ai-feat-text"><h5>Product Recommendations</h5><p>Tell your use case — GreenBot suggests the best grade & specifications</p></div></div>
+        <div class="ai-feat"><div class="ai-feat-ico">💰</div><div class="ai-feat-text"><h5>Live Price Quotation</h5><p>Get instant pricing for any product and quantity in seconds</p></div></div>
+        <div class="ai-feat"><div class="ai-feat-ico">📋</div><div class="ai-feat-text"><h5>Order Management</h5><p>GreenBot creates and tracks orders, sends updates via WhatsApp</p></div></div>
+        <div class="ai-feat"><div class="ai-feat-ico">🚚</div><div class="ai-feat-text"><h5>Supply Chain Updates</h5><p>Ask "where is my order" anytime — live tracking integration</p></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="chat-box">
+        <div class="chat-head">
+          <div class="chat-avatar">🌿</div>
+          <div><div class="chat-name">GreenBot</div><div class="chat-status">● Online — AI Sales Assistant</div></div>
+        </div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="quick-replies" id="quickReplies">
+          <button class="qr" onclick="sendQR(this)">Kraft paper price?</button>
+          <button class="qr" onclick="sendQR(this)">MOQ for duplex board?</button>
+          <button class="qr" onclick="sendQR(this)">How to place an order?</button>
+          <button class="qr" onclick="sendQR(this)">Delivery time to Surat?</button>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput" placeholder="Ask about products, prices, orders..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="chat-send" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SALES & SERVICE -->
+<section id="service">
+  <div style="text-align:center;max-width:560px;margin:0 auto 0">
+    <div class="s-eyebrow">Sales & Service</div>
+    <div class="s-title">AI-Managed Post-Sale Support</div>
+    <div class="s-line" style="margin:14px auto"></div>
+    <p class="s-sub" style="margin:0 auto">Every aspect of your experience is managed automatically — from order to after-service.</p>
+  </div>
+  <div class="service-grid">
+    <div class="svc-card"><div class="svc-ico">🤝</div><h3>Dedicated Supply Coordinator</h3><p>A human coordinator is assigned to every order above 5 MT. They manage supplier communication, logistics scheduling, and quality checks at loading point.</p><span class="svc-tag">WhatsApp Updates</span><span class="svc-tag">Quality Check</span></div>
+    <div class="svc-card"><div class="svc-ico">📊</div><h3>AI Sales Forecasting</h3><p>Based on your inquiry history, AI predicts your monthly requirement and ensures stock availability — ensuring you never face stock shortage during peak season.</p><span class="svc-tag">Auto Reorder</span><span class="svc-tag">Demand Forecast</span></div>
+    <div class="svc-card"><div class="svc-ico">⚡</div><h3>Express Order Service</h3><p>Emergency paper requirements? Our Express service arranges your material within 4 hours and dispatches within 24 hours for Ahmedabad zone.</p><span class="svc-tag">4hr Response</span><span class="svc-tag">24hr Dispatch</span></div>
+    <div class="svc-card"><div class="svc-ico">🔁</div><h3>Return & Replacement</h3><p>Quality not matching specs? Raise a complaint within 48 hours of delivery. AI reviews your claim, and replacement dispatch is initiated within 3 business days.</p><span class="svc-tag">48hr Claim Window</span><span class="svc-tag">Free Replacement</span></div>
+    <div class="svc-card"><div class="svc-ico">📱</div><h3>WhatsApp Business Integration</h3><p>All order updates, delivery notifications, payment receipts and quality reports are auto-sent to your registered WhatsApp number. No app needed.</p><span class="svc-tag">Auto Notifications</span><span class="svc-tag">GST Invoice on WA</span></div>
+    <div class="svc-card"><div class="svc-ico">🧾</div><h3>GST & Compliance Support</h3><p>All transactions are GST-compliant. Monthly purchase statements, e-way bill generation, and TDS reconciliation support included for B2B buyers.</p><span class="svc-tag">GST Auto-Invoice</span><span class="svc-tag">E-Way Bill</span></div>
+  </div>
+</section>
+
+<!-- TRACK ORDER -->
+<div id="track-section">
+  <div style="text-align:center;margin-bottom:32px">
+    <div class="s-eyebrow">Order Tracking</div>
+    <div class="s-title">Track Your Order in Real-Time</div>
+  </div>
+  <div class="track-box">
+    <div class="track-input-row">
+      <input class="track-input" id="trackInput" placeholder="Enter Order ID (e.g. GL-ORD-100001)">
+      <button class="track-btn" onclick="trackOrder()">Track →</button>
+    </div>
+    <div class="track-result" id="trackResult"></div>
+    <div style="text-align:center;color:var(--muted);font-size:0.8rem;margin-top:16px">Demo: Try order ID <code style="background:var(--sand);padding:2px 8px;border-radius:4px">GL-ORD-100001</code></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">GreenLeaf<span>.</span></div>
+      <p class="fd">Ahmedabad's AI-powered recycled paper platform. Connecting buyers with Gujarat's best paper mills through automated supply chain management.</p>
+      <div class="fc">
+        <p>📍 GIDC Naroda, Ahmedabad – 382330</p>
+        <p>📞 +91 98765 43210 (Mon–Sat 9AM–7PM)</p>
+        <p>📧 orders@greenleafpaper.in</p>
+        <p>💬 WhatsApp: +91 98765 43210</p>
+      </div>
+    </div>
+    <div><div class="fh">Products</div><ul class="fl"><li><a href="#">Kraft Paper</a></li><li><a href="#">Fluting Medium</a></li><li><a href="#">Duplex Board</a></li><li><a href="#">Newsprint</a></li><li><a href="#">Tissue Roll</a></li><li><a href="#">Test Liner</a></li></ul></div>
+    <div><div class="fh">Services</div><ul class="fl"><li><a href="#">Place Order</a></li><li><a href="#">Track Order</a></li><li><a href="#">Supply Chain</a></li><li><a href="#">Payments</a></li><li><a href="#">GST Invoice</a></li><li><a href="#">After Sales</a></li></ul></div>
+    <div><div class="fh">Company</div><ul class="fl"><li><a href="#">About Us</a></li><li><a href="#">Quality Certifications</a></li><li><a href="#">Certifications</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li></ul></div>
+  </div>
+  <div class="fb">
+    <span>© 2025 GreenLeaf Paper Co. | GST: 24XXXXX1234Z5 | Ahmedabad, Gujarat</span>
+    <span>Secured by Razorpay · AI-Powered Platform</span>
+  </div>
+</footer>
+
+<!-- INQUIRY MODAL -->
+<div class="overlay" id="inqOverlay" onclick="if(event.target===this)closeInq()">
+  <div class="modal">
+    <div class="mhd"><h2 id="inqTitle">Product Inquiry</h2><p id="inqSub">Get a quote within 2 hours · Free samples available</p><button class="mclose" onclick="closeInq()">✕</button></div>
+    <div id="inqForm">
+      <div class="mbody">
+        <div class="mprod-strip" id="inqProd" style="display:none"><div class="mprod-emo" id="inqEmo"></div><div class="mprod-txt"><h4 id="inqProdName"></h4><span id="inqProdPrice"></span></div></div>
+        <div class="frow"><div class="fg"><label>Full Name <span class="req">*</span></label><input id="iq-name" placeholder="Ramesh Patel"></div><div class="fg"><label>Company</label><input id="iq-co" placeholder="Patel Packaging"></div></div>
+        <div class="frow"><div class="fg"><label>Phone / WhatsApp <span class="req">*</span></label><input id="iq-ph" placeholder="+91 98XXX XXXXX"></div><div class="fg"><label>Email</label><input id="iq-em" placeholder="you@email.com"></div></div>
+        <div class="frow"><div class="fg"><label>City <span class="req">*</span></label><input id="iq-city" placeholder="Ahmedabad"></div><div class="fg"><label>Monthly Qty <span class="req">*</span></label><select id="iq-qty"><option value="">Select</option><option>500 kg – 1 MT</option><option>1 – 5 MT</option><option>5 – 10 MT</option><option>10 – 25 MT</option><option>25 – 50 MT</option><option>50+ MT</option></select></div></div>
+        <div class="frow"><div class="fg"><label>Business Type</label><select id="iq-bt"><option value="">Select</option><option>Packaging Manufacturer</option><option>Printing Press</option><option>School / Office</option><option>E-commerce</option><option>Retailer</option><option>Distributor</option><option>Other</option></select></div><div class="fg"><label>How did you find us?</label><select id="iq-src"><option value="">Select</option><option>IndiaMART</option><option>Google</option><option>WhatsApp</option><option>Referral</option><option>Other</option></select></div></div>
+        <div class="fg"><label>Message / Specification</label><textarea id="iq-msg" placeholder="Mention GSM, BF, colour, reel or sheet, any specific requirement..."></textarea></div>
+        <button class="msubmit" onclick="submitInq()">📩 Submit Inquiry →</button>
+      </div>
+    </div>
+    <div class="success-screen" id="inqSuccess"><div class="ss-ico">🌿</div><h3 style="font-family:'Syne',sans-serif;font-size:1.5rem;color:var(--g1);margin-bottom:8px">Inquiry Received!</h3><p style="color:var(--muted);font-size:0.88rem">Our team will call within 2 hours. Check WhatsApp for updates.</p><div class="ss-ref" id="inqRef"></div><button class="msubmit" style="max-width:180px;margin:20px auto 0" onclick="closeInq()">Close</button></div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="overlay" id="ordOverlay" onclick="if(event.target===this)closeOrd()">
+  <div class="modal">
+    <div class="mhd"><h2 id="ordTitle">Place Order</h2><p>Secure checkout · Fast fulfillment · GST invoice included</p><button class="mclose" onclick="closeOrd()">✕</button></div>
+    <div id="ordForm">
+      <div class="mbody">
+        <div class="mprod-strip" id="ordProd"><div class="mprod-emo" id="ordEmo"></div><div class="mprod-txt"><h4 id="ordProdName"></h4><span id="ordProdPrice"></span></div></div>
+        <div class="order-tabs">
+          <div class="otab active" id="ot1">1. Your Details</div>
+          <div class="otab" id="ot2">2. Confirm Details</div>
+          <div class="otab" id="ot3">3. Pay & Confirm</div>
+        </div>
+        <!-- Step 1 -->
+        <div class="order-step active" id="os1">
+          <div class="frow"><div class="fg"><label>Full Name <span class="req">*</span></label><input id="or-name" placeholder="Ramesh Patel"></div><div class="fg"><label>Company</label><input id="or-co" placeholder="Your company"></div></div>
+          <div class="frow"><div class="fg"><label>Phone <span class="req">*</span></label><input id="or-ph" placeholder="+91 XXXXX XXXXX"></div><div class="fg"><label>Email</label><input id="or-em" placeholder="you@email.com"></div></div>
+          <div class="frow"><div class="fg"><label>Delivery City <span class="req">*</span></label><input id="or-city" placeholder="Ahmedabad"></div><div class="fg"><label>Quantity (MT) <span class="req">*</span></label><input id="or-qty" type="number" min="0.5" step="0.5" placeholder="e.g. 5"></div></div>
+          <div class="fg"><label>GSM / Grade</label><input id="or-gsm" placeholder="e.g. 120 GSM, 18 BF, Natural Brown"></div>
+          <div class="fg"><label>Delivery Address</label><textarea id="or-addr" placeholder="Full delivery address..." style="min-height:60px"></textarea></div>
+          <button class="msubmit" onclick="goToStep2()">Find Best Supplier →</button>
+        </div>
+        <!-- Step 2: Order Summary (no supplier details) -->
+        <div class="order-step" id="os2">
+          <div style="background:rgba(39,160,72,0.06);border:1px solid rgba(39,160,72,0.2);border-radius:12px;padding:16px;margin-bottom:16px;display:flex;align-items:center;gap:12px">
+            <div style="font-size:2rem">🤖</div>
+            <div><div style="font-size:0.85rem;font-weight:700;color:var(--g3)">Order Received</div><div style="font-size:0.78rem;color:var(--muted);margin-top:2px">Our team will source the best quality material at the lowest available price and confirm within 2 hours.</div></div>
+          </div>
+          <div id="step2Summary" style="background:var(--cream);border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid var(--border)"></div>
+          <button class="msubmit" onclick="goToStep3()">Proceed to Payment →</button>
+        </div>
+        <!-- Step 3 -->
+        <div class="order-step" id="os3">
+          <div class="price-breakdown" id="priceBreak"></div>
+          <p style="font-size:0.8rem;font-weight:700;color:var(--g1);margin-bottom:10px">Select Payment Method:</p>
+          <div class="pay-opts">
+            <div class="pay-opt selected" id="po-upi" onclick="selectPay('upi')"><div class="pay-opt-ico">📱</div><div class="pay-opt-lbl">UPI</div></div>
+            <div class="pay-opt" id="po-neft" onclick="selectPay('neft')"><div class="pay-opt-ico">🏦</div><div class="pay-opt-lbl">NEFT / Bank</div></div>
+            <div class="pay-opt" id="po-card" onclick="selectPay('card')"><div class="pay-opt-ico">💳</div><div class="pay-opt-lbl">Card</div></div>
+          </div>
+          <button class="pay-now-btn" onclick="initiatePayment()"><span>🔐</span><span id="payBtnTxt">Pay via Razorpay →</span></button>
+          <p style="font-size:0.72rem;color:var(--muted);text-align:center;margin-top:10px">🔒 Secured by Razorpay · GST Invoice generated automatically</p>
+        </div>
+      </div>
+    </div>
+    <div class="success-screen" id="ordSuccess"><div class="ss-ico">🎉</div><h3 style="font-family:'Syne',sans-serif;font-size:1.4rem;color:var(--g1);margin-bottom:8px">Order Confirmed!</h3><p style="color:var(--muted);font-size:0.88rem">Your order is placed. AI has notified the supplier. Supply coordinator will contact you within 2 hours.</p><div class="ss-ref" id="ordRef"></div><p style="font-size:0.78rem;color:var(--muted);margin-top:12px">Track your order using the Order ID above</p><button class="msubmit" style="max-width:200px;margin:16px auto 0" onclick="closeOrd()">Done</button></div>
+  </div>
+</div>
+
+<!-- IndiaMART integration is internal only -->
+
+<div class="toast" id="toast"></div>
+<a href="https://wa.me/919876543210" class="wa" target="_blank">💬</a>
+
+<script>
+const SK='gl_orders_v1';const IK='gl_inquiries_v2';
+function getData(k){return JSON.parse(localStorage.getItem(k)||'[]');}
+function saveData(k,d){localStorage.setItem(k,JSON.stringify(d));}
+
+const PRODUCTS=[
+  {id:'kraft-roll',cat:'Packaging',badge:'hot',bl:'🔥 Best Seller',emoji:'📦',bg:'linear-gradient(135deg,#f5e6cc,#ead0a0)',name:'Recycled Kraft Paper Roll',desc:'Heavy-duty brown kraft made from OCC. For carry bags, courier pouches, corrugated box layers. Consistent BF, odour-free.',specs:['80–250 GSM','12–35 BF','Roll / Sheet','Natural Brown'],price:'₹32–42/kg',priceNum:37,moq:'Min. 15 MT',uses:'Carry bags · Courier envelopes · Wrapping · E-commerce packing'},
+  {id:'fluting',cat:'Packaging',badge:'eco',bl:'♻ Eco Grade',emoji:'🔀',bg:'linear-gradient(135deg,#e0d4bc,#ccc0a0)',name:'Fluting / Corrugating Medium',desc:'100% recycled OCC pulp fluting paper. B, C, E flute grades. Inner layer for 3-ply and 5-ply corrugated boxes.',specs:['90–200 GSM','18–28 BF','Roll Format','B/C/E Flute'],price:'₹26–34/kg',priceNum:30,moq:'Min. 15 MT',uses:'Corrugated boxes · E-commerce packaging · Industrial cartons'},
+  {id:'test-liner',cat:'Packaging',badge:'eco',bl:'♻ Eco Grade',emoji:'🗂️',bg:'linear-gradient(135deg,#d8e8d0,#c0d8b8)',name:'Test Liner / Kraft Liner Board',desc:'Recycled test liner for corrugated board facing. High RCT strength. White-top and natural brown grades.',specs:['140–280 GSM','22–32 BF','Roll Format','White-Top / Brown'],price:'₹28–38/kg',priceNum:33,moq:'Min. 15 MT',uses:'Corrugated box facing · Top/bottom liner · Industrial packaging'},
+  {id:'duplex',cat:'Board',badge:'eco',bl:'♻ Eco Grade',emoji:'🗃️',bg:'linear-gradient(135deg,#dce8f0,#b8d0e4)',name:'Duplex Board (White / Grey Back)',desc:'Coated duplex board with bright white surface. For shoe boxes, medicine cartons, gift packaging, book covers.',specs:['230–550 GSM','LWC / HWC','Sheet Format','White-Top'],price:'₹28–42/kg',priceNum:35,moq:'Min. 5 MT',uses:'Shoe boxes · Medicine cartons · Gift packaging · Book covers'},
+  {id:'newsprint',cat:'Printing',badge:'eco',bl:'♻ Recycled',emoji:'🗞️',bg:'linear-gradient(135deg,#ede8d4,#ddd8c4)',name:'Recycled Newsprint Paper',desc:'De-inked pulp newsprint. 100% recycled. For newspapers, flyers, rough notebooks and directory paper.',specs:['42–70 GSM','Roll / Sheet','Off-White','Custom Size'],price:'₹22–30/kg',priceNum:26,moq:'Min. 10 MT',uses:'Newspapers · Flyers · Rough notepads · Directories'},
+  {id:'writing',cat:'Printing',badge:'new',bl:'✨ New Grade',emoji:'📝',bg:'linear-gradient(135deg,#d8ecd8,#bcd8bc)',name:'Writing & Printing (W&P) Paper',desc:'Smooth recycled writing paper from sorted white office waste. Cream/off-white shade for notebooks, registers, printing.',specs:['60–80 GSM','Ream / Roll','Cream / White','A4 / Custom'],price:'₹38–52/kg',priceNum:45,moq:'Min. 5 MT',uses:'Notebooks · Office printing · Registers · School stationery'},
+  {id:'mg-kraft',cat:'Packaging',badge:'eco',bl:'🍞 Food Safe',emoji:'🛍️',bg:'linear-gradient(135deg,#f0e4cc,#e0d0b0)',name:'MG Kraft Paper (Machine Glazed)',desc:'One-side glazed kraft for food contact and retail bags. Grocery bags, bread wrapping, retail carry bags.',specs:['40–120 GSM','16–22 BF','MG One Side','Brown / White'],price:'₹38–48/kg',priceNum:43,moq:'Min. 5 MT',uses:'Grocery bags · Food wrapping · Retail carry bags'},
+  {id:'tissue',cat:'Hygiene',badge:'new',bl:'✨ New',emoji:'🧻',bg:'linear-gradient(135deg,#f0dce0,#e0c8cc)',name:'Tissue Paper Jumbo Roll',desc:'Soft absorbent tissue from recycled pulp. Jumbo rolls for converting plants. 1-ply and 2-ply options.',specs:['14–20 GSM','Jumbo Roll','1-Ply / 2-Ply','Bleached White'],price:'₹55–75/kg',priceNum:65,moq:'Min. 3 MT',uses:'Tissue boxes · Napkins · Toilet rolls · Kitchen towels'},
+  {id:'grey-board',cat:'Board',badge:'eco',bl:'♻ Industrial',emoji:'📐',bg:'linear-gradient(135deg,#d8d8e0,#c4c4d0)',name:'Grey Board / Binder Board',desc:'Stiff grey board for hardcover book binding, rigid boxes, folder stiffeners, door panel cores.',specs:['300–3000 GSM','Sheet / Panel','Natural Grey','Up to 3mm'],price:'₹24–32/kg',priceNum:28,moq:'Min. 5 MT',uses:'Book binding · Rigid gift boxes · Folder stiffeners · Door panels'},
+  {id:'maplitho',cat:'Printing',badge:'eco',bl:'🖨️ Print Grade',emoji:'🖨️',bg:'linear-gradient(135deg,#d8e8d4,#c4d8c0)',name:'Maplitho Printing Paper',desc:'High-quality uncoated printing paper from sorted white pulp. Bright white surface for offset printing.',specs:['70–100 GSM','Ream / Roll','White-Bright','Offset Printable'],price:'₹42–58/kg',priceNum:50,moq:'Min. 3 MT',uses:'Books · Calendars · Catalogues · Quality printing'},
+  {id:'kraft-bag',cat:'Specialty',badge:'hot',bl:'🔥 High Demand',emoji:'🛒',bg:'linear-gradient(135deg,#f4e4c8,#e8d4b0)',name:'Kraft Paper Bag Raw Material',desc:'Ribbed/plain kraft for bag manufacturing. High BF, tear resistant. For retail, boutique, FMCG switching from plastic.',specs:['80–150 GSM','22–32 BF','Ribbed / Plain','Multi-colour'],price:'₹36–50/kg',priceNum:43,moq:'Min. 5 MT',uses:'Retail carry bags · Boutique bags · FMCG packaging · Gift bags'},
+  {id:'core-board',cat:'Specialty',badge:'eco',bl:'🏭 Industrial',emoji:'🧮',bg:'linear-gradient(135deg,#e0d4c0,#d0c0a8)',name:'Core Board / Tube Board',desc:'High-density recycled board for paper tubes, cones, cores. Textile yarn cones, plastic film cores, spiral tubes.',specs:['200–700 GSM','80–150 BF','Roll / Sheet','BF 16–35'],price:'₹28–40/kg',priceNum:34,moq:'Min. 5 MT',uses:'Yarn/thread cones · Paper tubes · Film cores · Edge protectors'},
+];
+
+// supplier data is internal only
+
+// ─── RENDER PRODUCTS ───
+function filterP(cat,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const prods=cat==='All'?PRODUCTS:PRODUCTS.filter(p=>p.cat===cat);
+  document.getElementById('pgrid').innerHTML=prods.map(p=>`
+    <div class="pc">
+      <div class="pc-img" style="background:${p.bg}">
+        <span class="pc-flag ${p.badge==='hot'?'':'eco'}" style="background:${p.badge==='hot'?'rgba(239,68,68,0.9)':p.badge==='new'?'rgba(59,130,246,0.9)':'rgba(39,160,72,0.9)'};color:#fff">${p.bl}</span>
+        <span class="pc-emoji">${p.emoji}</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">${p.cat}</div>
+        <div class="pc-name">${p.name}</div>
+        <div class="pc-desc">${p.desc}</div>
+        <div class="pc-specs">${p.specs.map(s=>`<span class="ps">${s}</span>`).join('')}</div>
+        <div class="pc-row"><div class="pc-price">${p.price}</div><div class="pc-moq">${p.moq}</div></div>
+        <div class="pc-uses"><b>Uses:</b> ${p.uses}</div>
+        <div class="pc-btns">
+          <button class="pc-btn-inq" onclick="openInquiry('${p.id}')">📩 Inquire</button>
+          <button class="pc-btn-ord" onclick="openOrder('${p.id}')">🛒 Order Now</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ─── INQUIRY ───
+let curInqPid=null;
+function openInquiry(pid){
+  curInqPid=pid;
+  const p=pid?PRODUCTS.find(x=>x.id===pid):null;
+  document.getElementById('inqTitle').textContent=p?p.name:'Product Inquiry';
+  document.getElementById('inqSub').textContent=p?`${p.cat} · ${p.price} · ${p.moq}`:'Get a quote within 2 hours';
+  if(p){document.getElementById('inqProd').style.display='flex';document.getElementById('inqEmo').textContent=p.emoji;document.getElementById('inqProdName').textContent=p.name;document.getElementById('inqProdPrice').textContent=p.price+' · '+p.moq;}
+  else{document.getElementById('inqProd').style.display='none';}
+  document.getElementById('inqForm').style.display='block';
+  document.getElementById('inqSuccess').style.display='none';
+  document.getElementById('inqOverlay').classList.add('on');
+}
+function closeInq(){document.getElementById('inqOverlay').classList.remove('on');}
+function submitInq(){
+  const name=document.getElementById('iq-name').value.trim();
+  const ph=document.getElementById('iq-ph').value.trim();
+  const city=document.getElementById('iq-city').value.trim();
+  const qty=document.getElementById('iq-qty').value;
+  if(!name||!ph||!city||!qty){toast('⚠️ Fill all required fields');return;}
+  const p=curInqPid?PRODUCTS.find(x=>x.id===curInqPid):null;
+  const ref='GL-INQ-'+Date.now().toString().slice(-6);
+  const entry={ref,datetime:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),timestamp:Date.now(),name,company:document.getElementById('iq-co').value.trim()||'—',phone:ph,email:document.getElementById('iq-em').value.trim()||'—',city,qty,btype:document.getElementById('iq-bt').value||'—',source:document.getElementById('iq-src').value||'—',message:document.getElementById('iq-msg').value.trim()||'—',productId:p?.id||'general',productName:p?.name||'General Inquiry',productCat:p?.cat||'—',productPrice:p?.price||'—',status:'New'};
+  const all=getData(IK);all.unshift(entry);saveData(IK,all);
+  document.getElementById('inqForm').style.display='none';
+  document.getElementById('inqSuccess').style.display='block';
+  document.getElementById('inqRef').textContent='Ref: '+ref;
+  toast('✅ Inquiry submitted! We will call you shortly.');
+}
+
+// ─── ORDER ───
+let curOrdPid=null,selSup=0,selPay='upi';
+function openOrder(pid){
+  curOrdPid=pid;
+  const p=PRODUCTS.find(x=>x.id===pid);
+  document.getElementById('ordTitle').textContent='Order: '+p.name;
+  document.getElementById('ordEmo').textContent=p.emoji;
+  document.getElementById('ordProdName').textContent=p.name;
+  document.getElementById('ordProdPrice').textContent=p.price+' · '+p.moq;
+  document.getElementById('ordForm').style.display='block';
+  document.getElementById('ordSuccess').style.display='none';
+  goToOrdStep(1);
+  document.getElementById('ordOverlay').classList.add('on');
+}
+function closeOrd(){document.getElementById('ordOverlay').classList.remove('on');}
+function goToOrdStep(n){
+  for(let i=1;i<=3;i++){document.getElementById('os'+i).classList.remove('active');document.getElementById('ot'+i).classList.remove('active');}
+  document.getElementById('os'+n).classList.add('active');
+  document.getElementById('ot'+n).classList.add('active');
+}
+function goToStep2(){
+  const name=document.getElementById('or-name').value.trim();
+  const ph=document.getElementById('or-ph').value.trim();
+  const city=document.getElementById('or-city').value.trim();
+  const qty=parseFloat(document.getElementById('or-qty').value)||0;
+  if(!name||!ph||!city||qty<=0){toast('⚠️ Fill all required fields + quantity');return;}
+  const p=PRODUCTS.find(x=>x.id===curOrdPid);
+  // Internally select best supplier — not shown to customer
+  const bestPrice=p.priceNum*0.95; // best sourced price (internal)
+  window._selPrice=bestPrice;
+  window._selQty=qty;
+  document.getElementById('step2Summary').innerHTML=`
+    <div style="font-size:0.82rem;font-weight:700;color:var(--g1);margin-bottom:10px">📋 Order Summary</div>
+    <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:6px"><span>Product</span><span style="font-weight:600;color:var(--g1)">${p.name}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:6px"><span>Quantity</span><span style="font-weight:600;color:var(--g1)">${qty} MT (${qty*1000} kg)</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:6px"><span>GSM / Grade</span><span style="font-weight:600;color:var(--g1)">${document.getElementById('or-gsm').value||'Standard'}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:6px"><span>Delivery City</span><span style="font-weight:600;color:var(--g1)">${city}</span></div>
+    <div style="border-top:1px dashed var(--border);margin:10px 0"></div>
+    <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:4px"><span>Est. Delivery</span><span style="font-weight:600;color:var(--g3)">3–5 Business Days</span></div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:0.75rem;color:var(--muted)"><span>🔒</span>Best-price sourcing handled by our team</div>`;
+  goToOrdStep(2);
+}
+function goToStep3(){
+  const p=PRODUCTS.find(x=>x.id===curOrdPid);
+  const qty=window._selQty||parseFloat(document.getElementById('or-qty').value)||0;
+  const kgPrice=window._selPrice||p.priceNum;
+  const baseAmt=kgPrice*qty*1000;
+  const freight=qty*800;
+  const gst=baseAmt*0.12;
+  const total=baseAmt+freight+gst;
+  window._orderTotal=total;
+  window._orderAmt=Math.round(total);
+  document.getElementById('priceBreak').innerHTML=`
+    <div class="pb-row"><span>Product</span><span>${p.name}</span></div>
+    <div class="pb-row"><span>Quantity</span><span>${qty} MT (${qty*1000} kg)</span></div>
+    <div class="pb-row"><span>Base Amount</span><span>₹${baseAmt.toLocaleString('en-IN',{maximumFractionDigits:0})}</span></div>
+    <div class="pb-row"><span>Freight (est.)</span><span>₹${freight.toLocaleString('en-IN')}</span></div>
+    <div class="pb-row"><span>GST @12%</span><span>₹${gst.toLocaleString('en-IN',{maximumFractionDigits:0})}</span></div>
+    <div class="pb-row total"><span>Total Payable</span><span>₹${total.toLocaleString('en-IN',{maximumFractionDigits:0})}</span></div>`;
+  document.getElementById('payBtnTxt').textContent=`Pay ₹${Math.round(total).toLocaleString('en-IN')} via Razorpay →`;
+  goToOrdStep(3);
+}
+function selectPay(m){
+  selPay=m;
+  ['upi','neft','card'].forEach(x=>document.getElementById('po-'+x)?.classList.remove('selected'));
+  document.getElementById('po-'+m)?.classList.add('selected');
+}
+function initiatePayment(){
+  const amt=window._orderAmt||1000;
+  const name=document.getElementById('or-name').value.trim()||'Customer';
+  const email=document.getElementById('or-em').value.trim()||'customer@test.com';
+  const ph=document.getElementById('or-ph').value.trim().replace(/\D/g,'')||'9999999999';
+  const p=PRODUCTS.find(x=>x.id===curOrdPid);
+  const ordRef='GL-ORD-'+Date.now().toString().slice(-6);
+
+  // Razorpay checkout (replace key_id with your actual Razorpay key)
+  const opts={
+    key:'rzp_test_YOURKEY', // Replace with actual key
+    amount:amt*100,currency:'INR',name:'GreenLeaf Paper Co.',
+    description:p?.name||'Paper Order',
+    image:'',
+    prefill:{name,email,contact:ph.slice(-10)},
+    notes:{order_ref:ordRef,product:p?.name},
+    theme:{color:'#27a048'},
+    modal:{ondismiss:()=>{toast('Payment cancelled. Your order details are saved.');}},
+    handler:function(response){
+      const order={ref:ordRef,datetime:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),timestamp:Date.now(),name,company:document.getElementById('or-co').value.trim()||'—',phone:ph,email,city:document.getElementById('or-city').value.trim(),qty:document.getElementById('or-qty').value,gsm:document.getElementById('or-gsm').value.trim()||'—',address:document.getElementById('or-addr').value.trim()||'—',productId:p?.id,productName:p?.name,productCat:p?.cat,pricePerKg:window._selPrice||p?.priceNum,totalAmount:amt,paymentId:response.razorpay_payment_id||'SIMULATED',payMethod:selPay,status:'Confirmed',supplyStatus:'Sourcing'};
+      const orders=getData(SK);orders.unshift(order);saveData(SK,orders);
+      document.getElementById('ordForm').style.display='none';
+      document.getElementById('ordSuccess').style.display='block';
+      document.getElementById('ordRef').textContent='Order ID: '+ordRef;
+      toast('🎉 Order placed! Payment confirmed. Coordinator will call you.');
+    }
+  };
+  // If Razorpay script loaded, use it; else simulate
+  if(typeof Razorpay!=='undefined'){
+    try{new Razorpay(opts).open();}catch(e){simulatePayment(ordRef,p,amt);}
+  } else {simulatePayment(ordRef,p,amt);}
+}
+function simulatePayment(ordRef,p,amt){
+  // Demo mode when Razorpay key not configured
+  const name=document.getElementById('or-name').value.trim();
+  const ph=document.getElementById('or-ph').value.trim();
+  const order={ref:ordRef,datetime:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),timestamp:Date.now(),name,company:document.getElementById('or-co').value.trim()||'—',phone:ph,email:document.getElementById('or-em').value.trim()||'—',city:document.getElementById('or-city').value.trim(),qty:document.getElementById('or-qty').value,gsm:document.getElementById('or-gsm').value.trim()||'—',address:document.getElementById('or-addr').value.trim()||'—',productId:p?.id,productName:p?.name,productCat:p?.cat,pricePerKg:window._selPrice||p?.priceNum,totalAmount:amt,paymentId:'DEMO-'+Date.now().toString().slice(-6),payMethod:selPay,status:'Confirmed',supplyStatus:'Sourcing'};
+  const orders=getData(SK);orders.unshift(order);saveData(SK,orders);
+  document.getElementById('ordForm').style.display='none';
+  document.getElementById('ordSuccess').style.display='block';
+  document.getElementById('ordRef').textContent='Order ID: '+ordRef;
+  toast('✅ Order confirmed! (Demo mode — connect Razorpay key for live payments)');
+}
+
+// ─── TRACK ORDER ───
+function trackOrder(){
+  const id=document.getElementById('trackInput').value.trim().toUpperCase();
+  const orders=getData(SK);
+  let order=orders.find(o=>o.ref===id);
+  // Demo order
+  if(!order&&id==='GL-ORD-100001'){
+    order={ref:'GL-ORD-100001',name:'Mahesh Desai',productName:'Fluting / Corrugating Medium',supplier:'Shree Ram Paper Mills, Naroda',qty:'5',city:'Ahmedabad',datetime:'03/03/2025, 10:15 AM',status:'Confirmed',supplyStatus:'In Transit'};
+  }
+  const el=document.getElementById('trackResult');
+  if(!order){el.style.display='block';el.innerHTML='<p style="color:var(--red);font-size:0.85rem;text-align:center">Order not found. Please check the Order ID.</p>';return;}
+  const steps=[
+    {label:'Order Confirmed',sub:'Payment received · '+order.datetime,done:true,active:false},
+    {label:'Order Being Processed',sub:'Material being arranged and quality checked',done:true,active:false},
+    {label:'Material Sourced',sub:'Quality check done at supplier facility',done:order.supplyStatus!=='Sourcing',active:order.supplyStatus==='Sourcing'},
+    {label:'In Transit',sub:`Dispatched to ${order.city}`,done:order.supplyStatus==='Delivered',active:order.supplyStatus==='In Transit'},
+    {label:'Delivered',sub:'Delivery confirmation + GST invoice sent',done:order.supplyStatus==='Delivered',active:false},
+  ];
+  el.style.display='block';
+  el.innerHTML=`<div style="background:var(--cream);border-radius:10px;padding:14px;margin-bottom:20px;border:1px solid var(--border)"><div style="font-size:0.82rem;font-weight:700;color:var(--g1)">${order.productName}</div><div style="font-size:0.75rem;color:var(--muted);margin-top:4px">${order.qty} MT · ${order.city} · Ref: ${order.ref}</div></div><div class="track-steps">${steps.map(s=>`<div class="ts ${s.done?'done':''} ${s.active?'active':''}"><div class="ts-circle">${s.done?'✓':s.active?'⟳':'○'}</div><div class="ts-body"><h5>${s.label}</h5><p>${s.sub}</p></div></div>`).join('')}</div>`;
+}
+
+// ─── IndiaMART Modal ───
+// supplier modal removed
+
+// ─── AI CHAT ───
+const BOT_RESPONSES={
+  'kraft':()=>`Kraft Paper is our most popular product! 📦\n\n• **Price:** ₹32–42/kg\n• **GSM:** 80–250 GSM available\n• **BF:** 12–35 BF\n• **MOQ:** Minimum 15 MT\n• **Delivery:** 3–4 days to Ahmedabad\n\nWant me to walk you through placing an order?`,
+  'duplex':()=>`Duplex Board details:\n\n• **Price:** ₹28–42/kg\n• **GSM:** 230–550 GSM\n• **Grades:** White-top Grey Back / White Back\n• **Uses:** Shoe boxes, medicine cartons, gift packaging\n• **MOQ:** 5 MT minimum\n\nWant me to walk you through placing an order?`,
+  'price':()=>`📊 **Current Gujarat Market Prices (2025):**\n\n• Kraft Paper: ₹32–42/kg\n• Fluting Medium: ₹26–34/kg\n• Test Liner: ₹28–38/kg\n• Duplex Board: ₹28–42/kg\n• Newsprint: ₹22–30/kg\n• Writing Paper: ₹38–52/kg\n• Tissue Jumbo: ₹55–75/kg\n\nPrices vary by GSM, BF and quantity. What product interests you?`,
+  'order':()=>`Placing an order is simple! 🛒\n\n1. Click **"Order Now"** on any product card\n2. Fill your details & quantity\n3. AI finds best-price Gujarat supplier instantly\n4. Pay via UPI/NEFT/Card through Razorpay\n5. Supply coordinator contacts you within 2 hours\n\nWould you like me to take you to a specific product?`,
+  'deliver':()=>`🚚 **Delivery Timeline:**\n\n• **Ahmedabad:** 2–3 business days\n• **Surat, Vadodara, Rajkot:** 3–4 days\n• **Rest of Gujarat:** 4–5 days\n• **Outside Gujarat:** 5–7 days\n\nMinimum order triggers express dispatch. All orders tracked in real-time.`,
+  'moq':()=>`📦 **Minimum Order Quantities:**\n\n• Kraft / Fluting / Test Liner: **15 MT**\n• Writing Paper / Maplitho: **3 MT**\n• Duplex Board / Grey Board: **5 MT**\n• Tissue Jumbo Roll: **3 MT**\n• Specialty grades: **5 MT**\n\nFor smaller quantities, please contact us directly on WhatsApp.`,
+  'payment':()=>`💳 **Payment Options:**\n\n• **UPI** (PhonePe, GPay, Paytm) — Instant\n• **NEFT/RTGS** — For large orders (5 MT+)\n• **Credit/Debit Card** — Razorpay secure checkout\n• **Credit Terms** — Net-30 for verified repeat buyers\n\nAll payments go through **Razorpay escrow** — released only after delivery confirmation.`,
+  'supplier':()=>`We source from verified Gujarat paper mills — all GST-registered, quality-tested. Our AI picks the best quality at the lowest cost for every order. You just order, we handle the rest! 🌿`,
+  'gsm':()=>`📏 **Understanding GSM & BF:**\n\n**GSM** = Grams per Square Metre (paper weight)\n• Higher GSM = thicker, stronger paper\n• Typical: 80 GSM (writing) → 250 GSM (kraft bags)\n\n**BF** = Burst Factor (packaging paper strength)\n• Higher BF = better strength for packaging\n• 18 BF (standard) → 35 BF (heavy industrial)\n\nTell me your use case and I'll recommend the right grade!`,
+  'indiamart':()=>`You can find our products on IndiaMART by searching **GreenLeaf Paper Ahmedabad**. You can also browse and order directly here for faster service with real-time tracking. 🌿`,
+  'default':()=>`Thanks for asking! 🌿 I'm GreenBot, your AI paper assistant.\n\nI can help you with:\n• **Product info & pricing** — kraft, duplex, fluting etc.\n• **Place orders** with fast fulfillment\n• **Track existing orders**\n• **Payment & GST** information\n• **MOQ, delivery, specs**\n\nJust ask about any product or say "place order" to get started!`
+};
+
+function getBotReply(msg){
+  const m=msg.toLowerCase();
+  if(m.includes('kraft'))return BOT_RESPONSES.kraft();
+  if(m.includes('duplex')||m.includes('board'))return BOT_RESPONSES.duplex();
+  if(m.includes('price')||m.includes('rate')||m.includes('cost'))return BOT_RESPONSES.price();
+  if(m.includes('order')||m.includes('buy')||m.includes('purchase'))return BOT_RESPONSES.order();
+  if(m.includes('deliver')||m.includes('ship')||m.includes('surat')||m.includes('vadodara'))return BOT_RESPONSES.deliver();
+  if(m.includes('moq')||m.includes('minimum'))return BOT_RESPONSES.moq();
+  if(m.includes('pay')||m.includes('upi')||m.includes('neft'))return BOT_RESPONSES.payment();
+  if(m.includes('supplier')||m.includes('mill')||m.includes('manufacturer'))return BOT_RESPONSES.supplier();
+  if(m.includes('gsm')||m.includes('grade')||m.includes('bf'))return BOT_RESPONSES.gsm();
+  if(m.includes('indiamart')||m.includes('india mart'))return BOT_RESPONSES.indiamart();
+  return BOT_RESPONSES.default();
+}
+
+function addMsg(text,type){
+  const box=document.getElementById('chatMsgs');
+  const div=document.createElement('div');
+  div.className='msg '+type;
+  div.textContent=text;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+function addTyping(){
+  const box=document.getElementById('chatMsgs');
+  const div=document.createElement('div');
+  div.className='msg typing';div.id='typing';
+  div.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+  return div;
+}
+function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const msg=inp.value.trim();if(!msg)return;
+  addMsg(msg,'user');inp.value='';
+  document.getElementById('quickReplies').style.display='none';
+  const t=addTyping();
+  setTimeout(()=>{
+    t.remove();
+    addMsg(getBotReply(msg),'bot');
+  },900+Math.random()*600);
+}
+function sendQR(btn){
+  document.getElementById('chatInput').value=btn.textContent;
+  sendChat();
+}
+
+// ─── INIT CHAT ───
+function initChat(){
+  setTimeout(()=>addMsg('👋 Hi! I\'m GreenBot — your AI paper assistant. Ask me about products, pricing, orders, or delivery. I\'m here 24/7!','bot'),500);
+  setTimeout(()=>addMsg('💡 Ask me about GSM, BF grades, pricing or how to place an order. I can walk you through everything!','bot'),1800);
+}
+
+// ─── TOAST ───
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3500);}
+
+// ─── INIT ───
+filterP('All',document.querySelector('.fbtn'));
+initChat();
+</script>
+</body>
+</html>
